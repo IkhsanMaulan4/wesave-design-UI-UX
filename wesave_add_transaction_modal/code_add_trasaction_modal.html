@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WeSave - Add Transaction</title>
+<!-- Google Fonts: Manrope -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "md": "0.375rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for better look in modal */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: #cfe7d7;
+            border-radius: 20px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background-color: #1e3a29;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#0d1b12] dark:text-[#e0eadd] antialiased overflow-hidden">
+<!-- Background Layer (Simulating the dashboard behind the modal) -->
+<div aria-hidden="true" class="absolute inset-0 z-0 flex flex-col opacity-30 dark:opacity-20 pointer-events-none blur-sm">
+<!-- Fake Dashboard Header -->
+<div class="h-20 border-b border-[#cfe7d7] dark:border-[#1e3a29] flex items-center px-10 justify-between bg-white dark:bg-[#0d1b12]">
+<div class="w-32 h-8 bg-[#cfe7d7] dark:bg-[#1e3a29] rounded-lg"></div>
+<div class="flex gap-4">
+<div class="w-10 h-10 bg-[#cfe7d7] dark:bg-[#1e3a29] rounded-full"></div>
+<div class="w-10 h-10 bg-[#cfe7d7] dark:bg-[#1e3a29] rounded-full"></div>
+</div>
+</div>
+<!-- Fake Dashboard Content -->
+<div class="flex-1 p-10 grid grid-cols-4 gap-6">
+<div class="col-span-1 bg-white dark:bg-[#0d1b12] h-64 rounded-2xl"></div>
+<div class="col-span-3 bg-white dark:bg-[#0d1b12] h-64 rounded-2xl"></div>
+<div class="col-span-4 bg-white dark:bg-[#0d1b12] h-96 rounded-2xl"></div>
+</div>
+</div>
+<!-- Modal Overlay -->
+<div class="relative z-50 flex h-screen w-full items-center justify-center bg-[#0d1b12]/60 p-4 backdrop-blur-sm transition-opacity">
+<!-- Modal Container -->
+<div class="relative flex max-h-[90vh] w-full max-w-[640px] flex-col overflow-hidden rounded-2xl bg-white dark:bg-[#0d1b12] shadow-2xl ring-1 ring-black/5 dark:ring-white/10">
+<!-- Modal Header -->
+<div class="flex items-center justify-between border-b border-[#cfe7d7] dark:border-[#1e3a29] px-6 py-4">
+<h2 class="text-xl font-bold text-[#0d1b12] dark:text-white">Tambah Transaksi</h2>
+<button class="flex items-center justify-center rounded-full p-2 text-[#4c9a66] hover:bg-[#e7f3eb] dark:hover:bg-[#1e3a29] transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Modal Body (Scrollable) -->
+<div class="flex-1 overflow-y-auto px-6 py-6">
+<!-- Transaction Type Toggle (SegmentedButtons) -->
+<div class="mb-8 flex justify-center">
+<div class="flex h-12 w-full items-center justify-center rounded-xl bg-[#e7f3eb] dark:bg-[#162a1d] p-1">
+<label class="group flex cursor-pointer h-full flex-1 items-center justify-center overflow-hidden rounded-lg px-2 transition-all has-[:checked]:bg-white dark:has-[:checked]:bg-[#1e3a29] has-[:checked]:shadow-sm">
+<span class="truncate text-sm font-semibold text-[#4c9a66] group-has-[:checked]:text-[#0d1b12] dark:group-has-[:checked]:text-white">Expense</span>
+<input checked="" class="invisible w-0 h-0 absolute" name="transaction_type" type="radio" value="Expense"/>
+</label>
+<label class="group flex cursor-pointer h-full flex-1 items-center justify-center overflow-hidden rounded-lg px-2 transition-all has-[:checked]:bg-primary has-[:checked]:shadow-sm">
+<span class="truncate text-sm font-semibold text-[#4c9a66] group-has-[:checked]:text-[#0d1b12]">Income</span>
+<input class="invisible w-0 h-0 absolute" name="transaction_type" type="radio" value="Income"/>
+</label>
+<label class="group flex cursor-pointer h-full flex-1 items-center justify-center overflow-hidden rounded-lg px-2 transition-all has-[:checked]:bg-white dark:has-[:checked]:bg-[#1e3a29] has-[:checked]:shadow-sm">
+<span class="truncate text-sm font-semibold text-[#4c9a66] group-has-[:checked]:text-[#0d1b12] dark:group-has-[:checked]:text-white">Transfer</span>
+<input class="invisible w-0 h-0 absolute" name="transaction_type" type="radio" value="Transfer"/>
+</label>
+</div>
+</div>
+<!-- Nominal Amount (Hero Input) -->
+<div class="mb-8 flex flex-col items-center">
+<label class="mb-2 text-sm font-medium text-[#4c9a66]">Nominal Amount</label>
+<div class="relative w-full max-w-xs">
+<input autofocus="" class="w-full border-none bg-transparent p-0 text-center text-4xl font-extrabold text-[#0d1b12] dark:text-white placeholder:text-[#cfe7d7] dark:placeholder:text-[#2d4a36] focus:ring-0" placeholder="Rp 0" type="text"/>
+</div>
+</div>
+<!-- Form Grid -->
+<div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+<!-- Category Selector -->
+<div class="flex flex-col gap-2">
+<label class="text-sm font-medium text-[#0d1b12] dark:text-[#e0eadd]">Category</label>
+<div class="relative">
+<select class="form-select w-full appearance-none rounded-xl border border-[#cfe7d7] dark:border-[#2d4a36] bg-[#f8fcf9] dark:bg-[#162a1d] py-3 pl-4 pr-10 text-base text-[#0d1b12] dark:text-white focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+<option disabled="" selected="" value="">Select Category</option>
+<option value="food">Food &amp; Beverage</option>
+<option value="transport">Transportation</option>
+<option value="shopping">Shopping</option>
+<option value="bills">Bills</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-[#4c9a66]">
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Wallet Selector -->
+<div class="flex flex-col gap-2">
+<label class="text-sm font-medium text-[#0d1b12] dark:text-[#e0eadd]">Wallet</label>
+<div class="relative">
+<select class="form-select w-full appearance-none rounded-xl border border-[#cfe7d7] dark:border-[#2d4a36] bg-[#f8fcf9] dark:bg-[#162a1d] py-3 pl-4 pr-10 text-base text-[#0d1b12] dark:text-white focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+<option disabled="" selected="" value="">Select Wallet</option>
+<option value="cash">Cash (Rp 250.000)</option>
+<option value="bca">BCA (Rp 5.000.000)</option>
+<option value="gopay">GoPay (Rp 120.000)</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-[#4c9a66]">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+</div>
+</div>
+</div>
+<!-- Date Picker -->
+<div class="flex flex-col gap-2 sm:col-span-2">
+<label class="text-sm font-medium text-[#0d1b12] dark:text-[#e0eadd]">Date</label>
+<div class="relative flex items-center">
+<input class="w-full rounded-xl border border-[#cfe7d7] dark:border-[#2d4a36] bg-[#f8fcf9] dark:bg-[#162a1d] py-3 pl-4 pr-10 text-base text-[#0d1b12] dark:text-white placeholder:text-[#4c9a66] focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary" type="date"/>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-[#4c9a66]">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+</div>
+</div>
+</div>
+<!-- Description -->
+<div class="flex flex-col gap-2 sm:col-span-2">
+<label class="text-sm font-medium text-[#0d1b12] dark:text-[#e0eadd]">Description</label>
+<textarea class="min-h-[100px] w-full resize-none rounded-xl border border-[#cfe7d7] dark:border-[#2d4a36] bg-[#f8fcf9] dark:bg-[#162a1d] p-4 text-base text-[#0d1b12] dark:text-white placeholder:text-[#4c9a66] focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Add notes..."></textarea>
+</div>
+<!-- Upload Proof -->
+<div class="flex flex-col gap-2 sm:col-span-2">
+<label class="text-sm font-medium text-[#0d1b12] dark:text-[#e0eadd]">Upload Bukti</label>
+<label class="flex w-full cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#cfe7d7] dark:border-[#2d4a36] bg-[#f8fcf9] dark:bg-[#162a1d] p-6 text-center transition-colors hover:bg-[#e7f3eb] dark:hover:bg-[#1e3a29]">
+<div class="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#e7f3eb] dark:bg-[#2d4a36] text-[#4c9a66] dark:text-primary">
+<span class="material-symbols-outlined">upload_file</span>
+</div>
+<p class="mb-1 text-sm font-medium text-[#0d1b12] dark:text-white">Click to upload or drag and drop</p>
+<p class="text-xs text-[#4c9a66]">SVG, PNG, JPG or PDF (max. 5MB)</p>
+<input class="hidden" type="file"/>
+</label>
+</div>
+</div>
+</div>
+<!-- Modal Footer -->
+<div class="flex items-center justify-end gap-3 border-t border-[#cfe7d7] dark:border-[#1e3a29] bg-[#f8fcf9] dark:bg-[#102216] px-6 py-4">
+<button class="rounded-xl px-5 py-2.5 text-sm font-bold text-[#4c9a66] hover:bg-[#e7f3eb] dark:hover:bg-[#1e3a29] transition-colors focus:outline-none focus:ring-2 focus:ring-[#4c9a66] focus:ring-offset-2 dark:focus:ring-offset-[#0d1b12]">
+                    Batal
+                </button>
+<button class="rounded-xl bg-primary px-6 py-2.5 text-sm font-bold text-[#0d1b12] shadow-sm hover:bg-[#0fd650] focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 dark:focus:ring-offset-[#0d1b12] transition-colors">
+                    Simpan Transaksi
+                </button>
+</div>
+</div>
+</div>
+</body></html>

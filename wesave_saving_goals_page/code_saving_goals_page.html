@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WeSave - Saving Goals</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1a2c20",
+                        "text-main": "#0d1b12",
+                        "text-secondary": "#4c9a66",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "Noto Sans", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e7f3eb;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4c9a66;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-text-main font-display antialiased overflow-hidden">
+<div class="flex h-screen w-full">
+<!-- Side Navigation -->
+<aside class="hidden lg:flex w-72 flex-col border-r border-[#e7f3eb] bg-surface-light dark:bg-surface-dark dark:border-gray-800">
+<div class="flex h-full flex-col justify-between p-4">
+<div class="flex flex-col gap-6">
+<!-- Logo -->
+<div class="flex gap-3 items-center px-2 pt-2">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 shadow-sm" data-alt="WeSave abstract green logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCgJGugD1OmbJQUUhgZfZkQSIYnGk-xf0fl4WOTG6K_27PDpwjhRO43A3Cd8lvh6QEMFTL1opGnusu-MusarxaigH8P23wecLxWmOyaenv1HK9xbnE9YFvYyn0YohD-ZN3FpyTTFPBE4kZsmavdn7zsFEUvCi6AMaHcCZjZ9yYjJxzAuQCf61ldaCSNiub9elK7aLm6PtkSFge60EmKpburVkoJDtqN69Zn0ftMaBGQ6yAXBQwD9TWnVZ64dG_K7SaS2jA3G8dIw7c");'></div>
+<div class="flex flex-col">
+<h1 class="text-text-main dark:text-white text-lg font-bold leading-tight">WeSave</h1>
+<p class="text-text-secondary text-xs font-normal">Financial Manager</p>
+</div>
+</div>
+<!-- Menu Items -->
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-[#e7f3eb] dark:hover:bg-primary/20 transition-colors group" href="#">
+<span class="material-symbols-outlined text-text-main dark:text-gray-300 group-hover:text-primary">dashboard</span>
+<p class="text-text-main dark:text-gray-300 text-sm font-medium">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-[#e7f3eb] dark:hover:bg-primary/20 transition-colors group" href="#">
+<span class="material-symbols-outlined text-text-main dark:text-gray-300 group-hover:text-primary">receipt_long</span>
+<p class="text-text-main dark:text-gray-300 text-sm font-medium">Transactions</p>
+</a>
+<!-- Active Item -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-[#e7f3eb] dark:bg-primary/20 border-l-4 border-primary shadow-sm" href="#">
+<span class="material-symbols-outlined text-text-main dark:text-white fill-current">savings</span>
+<p class="text-text-main dark:text-white text-sm font-bold">Saving Goals</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-[#e7f3eb] dark:hover:bg-primary/20 transition-colors group" href="#">
+<span class="material-symbols-outlined text-text-main dark:text-gray-300 group-hover:text-primary">bar_chart</span>
+<p class="text-text-main dark:text-gray-300 text-sm font-medium">Reports</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-[#e7f3eb] dark:hover:bg-primary/20 transition-colors group" href="#">
+<span class="material-symbols-outlined text-text-main dark:text-gray-300 group-hover:text-primary">auto_awesome</span>
+<p class="text-text-main dark:text-gray-300 text-sm font-medium">AI Insights</p>
+</a>
+</nav>
+</div>
+<!-- User Profile (Bottom Sidebar) -->
+<div class="flex items-center gap-3 px-3 py-2 mt-auto border-t border-[#e7f3eb] dark:border-gray-800 pt-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User profile picture placeholder" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBpIKKegu8lndMglLViOSEsGSJeyJqW_0o_LFZ2ZEFj6KuKVFVQGvb0yEIrU0lYb4MgZbvGY6McHSMuayYHjFmf5GU_iCTafC_vb5wuoT1y2u6Qs_Y5JboPPVYdGDmKgX4NF9cJ3xrUox20xz5cpUdHjzWGPSA14Vja45wWqlbgYow82zSziloI9bndDjWaYkGLwLcfEMnu4MihKkU9cvXEkLxUGeBdDUlIlqEeMg91-8zNf6nY6UUn-Zki0TOIv401Y6MFyGiOfSM");'></div>
+<div class="flex flex-col">
+<p class="text-sm font-bold text-text-main dark:text-white">Alex Morgan</p>
+<p class="text-xs text-text-secondary">Pro Plan</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="flex flex-1 flex-col h-full overflow-hidden relative">
+<!-- Top Navigation Header -->
+<header class="flex flex-none items-center justify-between whitespace-nowrap border-b border-solid border-[#e7f3eb] dark:border-gray-800 bg-surface-light dark:bg-surface-dark px-6 py-3 z-10">
+<div class="flex items-center gap-8 w-full max-w-2xl">
+<!-- Mobile Menu Button (Visible only on mobile) -->
+<button class="lg:hidden text-text-main dark:text-white">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h2 class="hidden md:block text-text-main dark:text-white text-lg font-bold leading-tight">Target Menabung</h2>
+<!-- Search Bar -->
+<div class="flex flex-1 items-stretch rounded-lg h-10 bg-[#e7f3eb] dark:bg-background-dark group focus-within:ring-2 focus-within:ring-primary/50 transition-all">
+<div class="text-text-secondary flex items-center justify-center pl-4 pr-2">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="w-full bg-transparent border-none text-text-main dark:text-white text-sm focus:outline-none focus:ring-0 placeholder:text-text-secondary" placeholder="Cari target impianmu..."/>
+</div>
+</div>
+<div class="flex items-center gap-4 pl-4">
+<button class="relative flex items-center justify-center size-10 rounded-full hover:bg-[#e7f3eb] dark:hover:bg-gray-800 transition-colors text-text-main dark:text-white">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-surface-light dark:border-surface-dark"></span>
+</button>
+<div class="hidden md:block bg-center bg-no-repeat aspect-square bg-cover rounded-full size-9 border-2 border-[#e7f3eb]" data-alt="User avatar small" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBB4N60wKMjG4LvdM_8QW-Zv0Hwm4g6yo-orLhiFaPDJ-HOJ0e616ZNjUifskIlXiRhYSsSfXGBBZloj-vzGhFbHxuXRcTvGmclMR6l-sAFLcGehICe5inhuUhIZAkkaQSbkhx7K-vhAUG404Va2FV3ha6RK4A5vJ4KvTW9mftI-lQSK_kt437iDGk_pUuHECEiyzWTGNgK6I6GoiI33k880la9Vd34pL8kPJdNHqBQilzKMB3hJIEkPQvPPp5URO41amN4psv4Nkg");'></div>
+</div>
+</header>
+<!-- Scrollable Page Content -->
+<main class="flex-1 overflow-y-auto bg-background-light dark:bg-background-dark p-6 md:p-10 scroll-smooth">
+<div class="mx-auto max-w-6xl flex flex-col gap-8">
+<!-- Page Heading Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div class="flex flex-col gap-2">
+<h1 class="text-text-main dark:text-white text-3xl md:text-4xl font-black leading-tight tracking-tight">Target Menabung</h1>
+<p class="text-text-secondary text-base font-normal">Pantau dan wujudkan impian finansialmu satu per satu.</p>
+</div>
+<button class="flex items-center justify-center gap-2 rounded-lg bg-primary hover:bg-[#0fd650] text-text-main px-5 py-2.5 text-sm font-bold shadow-sm shadow-primary/30 transition-all active:scale-95">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>Buat Target Baru</span>
+</button>
+</div>
+<!-- Stats Overview -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="flex flex-col gap-2 rounded-xl p-5 bg-surface-light dark:bg-surface-dark shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:shadow-none border border-transparent dark:border-gray-800">
+<div class="flex justify-between items-start">
+<p class="text-text-main dark:text-gray-400 text-sm font-medium">Total Target</p>
+<span class="material-symbols-outlined text-primary bg-primary/10 p-1.5 rounded-md text-[20px]">flag</span>
+</div>
+<p class="text-text-main dark:text-white text-2xl font-bold tracking-tight">Rp 45.000.000</p>
+<p class="text-[#078829] dark:text-primary text-xs font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+                                +2% dari bulan lalu
+                            </p>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-5 bg-surface-light dark:bg-surface-dark shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:shadow-none border border-transparent dark:border-gray-800">
+<div class="flex justify-between items-start">
+<p class="text-text-main dark:text-gray-400 text-sm font-medium">Total Terkumpul</p>
+<span class="material-symbols-outlined text-primary bg-primary/10 p-1.5 rounded-md text-[20px]">account_balance_wallet</span>
+</div>
+<p class="text-text-main dark:text-white text-2xl font-bold tracking-tight">Rp 12.500.000</p>
+<p class="text-[#078829] dark:text-primary text-xs font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+                                +5% dari bulan lalu
+                            </p>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-5 bg-surface-light dark:bg-surface-dark shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:shadow-none border border-transparent dark:border-gray-800">
+<div class="flex justify-between items-start">
+<p class="text-text-main dark:text-gray-400 text-sm font-medium">Rata-rata Progres</p>
+<span class="material-symbols-outlined text-primary bg-primary/10 p-1.5 rounded-md text-[20px]">donut_large</span>
+</div>
+<p class="text-text-main dark:text-white text-2xl font-bold tracking-tight">28%</p>
+<p class="text-[#078829] dark:text-primary text-xs font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+                                +1% dari bulan lalu
+                            </p>
+</div>
+</div>
+<!-- AI Insight Banner -->
+<div class="relative overflow-hidden rounded-xl bg-gradient-to-r from-[#e7f3eb] to-[#d4fce2] dark:from-[#1a2c20] dark:to-[#102216] p-5 border border-primary/20">
+<div class="flex gap-4 items-start relative z-10">
+<div class="bg-primary/20 p-2 rounded-full text-primary shrink-0">
+<span class="material-symbols-outlined">auto_awesome</span>
+</div>
+<div class="flex-1">
+<h3 class="text-text-main dark:text-white font-bold text-base mb-1">WeSave AI Insight</h3>
+<p class="text-text-main dark:text-gray-300 text-sm leading-relaxed">
+                                    Berdasarkan pola pengeluaranmu bulan ini, kamu bisa menyisihkan tambahan <span class="font-bold">Rp 500.000</span> untuk target "Beli HP Samsung". Ini akan mempercepat pencapaian targetmu sebanyak 14 hari!
+                                </p>
+</div>
+<button class="text-text-secondary hover:text-text-main dark:hover:text-white">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+</div>
+<!-- Goals Grid -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h3 class="text-text-main dark:text-white text-xl font-bold">Target Aktif</h3>
+<div class="flex gap-2">
+<button class="p-2 rounded-lg bg-surface-light dark:bg-surface-dark text-text-secondary hover:text-text-main shadow-sm"><span class="material-symbols-outlined text-[20px]">grid_view</span></button>
+<button class="p-2 rounded-lg bg-transparent text-text-secondary hover:bg-surface-light dark:hover:bg-surface-dark"><span class="material-symbols-outlined text-[20px]">list</span></button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+<!-- Card 1: Tech (High Progress) -->
+<div class="group flex flex-col rounded-xl bg-surface-light dark:bg-surface-dark shadow-[0_2px_12px_rgba(0,0,0,0.06)] dark:shadow-none border border-transparent dark:border-gray-800 overflow-hidden hover:shadow-lg transition-all duration-300">
+<div class="h-32 w-full bg-cover bg-center relative" data-alt="Modern smartphone on a desk" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBcLOLd67aB9h0DIFDzWquDZY8DD9tSsxDPoObMcWW4MQlV7RF-nvbPUn4qs1viocOXxSovK-MI41IUP0xY28qjacumB-7eQO64OK4EEHsSwmHP5YiSLzOzhfxGK_JPJ5JInfzs5DiQfjeEAZCjizgdOl80ljLOGBHAkplyZ_QfdLDHpGkWXivC66Vsg_5Q_lkNIH4X8rkmPQ_2_210Et5hoZ62MUXm8dw5wfVWS1Uj8F-J2l6-NlJ0Ln0vvnVxeIwmyj56ynkqiSg");'>
+<div class="absolute top-3 left-3 bg-surface-light/90 dark:bg-black/60 backdrop-blur-sm px-2.5 py-1 rounded-md text-xs font-bold text-text-main dark:text-white flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">smartphone</span> Teknologi
+                                    </div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+</div>
+<div class="p-5 flex flex-col gap-4 flex-1">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="text-lg font-bold text-text-main dark:text-white leading-tight">Beli HP Samsung</h4>
+<p class="text-xs text-text-secondary mt-1">Deadline: 20 Des 2024</p>
+</div>
+<div class="bg-primary/10 text-primary-dark px-2 py-1 rounded text-xs font-bold whitespace-nowrap">
+                                            180 hari lagi
+                                        </div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex justify-between text-sm">
+<span class="text-text-secondary">Terkumpul</span>
+<span class="font-bold text-text-main dark:text-white">16%</span>
+</div>
+<div class="w-full bg-[#e7f3eb] dark:bg-gray-700 rounded-full h-2.5 overflow-hidden">
+<div class="bg-primary h-full rounded-full transition-all duration-500" style="width: 16%"></div>
+</div>
+<div class="flex justify-between items-end mt-1">
+<span class="text-lg font-bold text-text-main dark:text-white">Rp 2.5jt</span>
+<span class="text-xs text-text-secondary mb-1">dari Rp 15.000.000</span>
+</div>
+</div>
+<div class="mt-auto pt-4 flex items-center gap-2 border-t border-[#e7f3eb] dark:border-gray-800">
+<button class="flex-1 bg-primary hover:bg-[#0fd650] text-text-main font-bold py-2 rounded-lg text-sm transition-colors">Isi Tabungan</button>
+<button class="size-9 flex items-center justify-center rounded-lg bg-[#e7f3eb] dark:bg-gray-800 text-text-main dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 2: Travel (Medium Progress) -->
+<div class="group flex flex-col rounded-xl bg-surface-light dark:bg-surface-dark shadow-[0_2px_12px_rgba(0,0,0,0.06)] dark:shadow-none border border-transparent dark:border-gray-800 overflow-hidden hover:shadow-lg transition-all duration-300">
+<div class="h-32 w-full bg-cover bg-center relative" data-alt="Tropical beach in Bali" data-location="Bali, Indonesia" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBpjEAj7rAGcCqc2pNtJ6pv_9fx4ubSyo-KiB5znlClUDsC5UlKd4IsNVraMQvrfdJkXQ0CgDUTceJrfzkvsvMunaO13kz0YN09pKFqEYiv85ni9b9Fbf0fk3jLIusDXzQMLv0-hCZpNPeSWBH_DVcjC6K9x2GfQZ_slO-hrdM8GIW_K3P9PfyXe4_Gz4L0OGNnWGtye-_gP9gva_72gxx66jgOUJxqRd605H0_U0_FT8EtzxnKg7zRrnoXRq0pCMM7N-B0_yu49ck");'>
+<div class="absolute top-3 left-3 bg-surface-light/90 dark:bg-black/60 backdrop-blur-sm px-2.5 py-1 rounded-md text-xs font-bold text-text-main dark:text-white flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">flight</span> Liburan
+                                    </div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+</div>
+<div class="p-5 flex flex-col gap-4 flex-1">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="text-lg font-bold text-text-main dark:text-white leading-tight">Liburan ke Bali</h4>
+<p class="text-xs text-text-secondary mt-1">Deadline: 15 Aug 2024</p>
+</div>
+<div class="bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400 px-2 py-1 rounded text-xs font-bold whitespace-nowrap">
+                                            30 hari lagi
+                                        </div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex justify-between text-sm">
+<span class="text-text-secondary">Terkumpul</span>
+<span class="font-bold text-text-main dark:text-white">65%</span>
+</div>
+<div class="w-full bg-[#e7f3eb] dark:bg-gray-700 rounded-full h-2.5 overflow-hidden">
+<div class="bg-primary h-full rounded-full transition-all duration-500" style="width: 65%"></div>
+</div>
+<div class="flex justify-between items-end mt-1">
+<span class="text-lg font-bold text-text-main dark:text-white">Rp 6.5jt</span>
+<span class="text-xs text-text-secondary mb-1">dari Rp 10.000.000</span>
+</div>
+</div>
+<div class="mt-auto pt-4 flex items-center gap-2 border-t border-[#e7f3eb] dark:border-gray-800">
+<button class="flex-1 bg-primary hover:bg-[#0fd650] text-text-main font-bold py-2 rounded-lg text-sm transition-colors">Isi Tabungan</button>
+<button class="size-9 flex items-center justify-center rounded-lg bg-[#e7f3eb] dark:bg-gray-800 text-text-main dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 3: Emergency Fund (Low Progress) -->
+<div class="group flex flex-col rounded-xl bg-surface-light dark:bg-surface-dark shadow-[0_2px_12px_rgba(0,0,0,0.06)] dark:shadow-none border border-transparent dark:border-gray-800 overflow-hidden hover:shadow-lg transition-all duration-300">
+<div class="h-32 w-full bg-cover bg-center relative" data-alt="Piggy bank with coins" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBeO2z-0FIEQhtdN2-enQ4yg4MbUAPumYB4iE8oaQcs_GJCtHFoWR2thHiiqKieC1HUM4QG0AAAH25QIpZglqmBep2H3QDSMDFBQfTqPYf3JoTEnXKULGu6NZGPT3JfOD8k-A46mQtVXvGDNb_qnxEqxj-5CyJRZ97BR0G1EjMeT_XNdv5ddXaWIYw6MIpciq5wChyHy4tZu_hzvqDGCNcUVBH0zVMi4gInRWLFkzzN0Rxy_LYcABq86efFqhR9AGSeB9sxkR-qSPE");'>
+<div class="absolute top-3 left-3 bg-surface-light/90 dark:bg-black/60 backdrop-blur-sm px-2.5 py-1 rounded-md text-xs font-bold text-text-main dark:text-white flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">shield</span> Keamanan
+                                    </div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+</div>
+<div class="p-5 flex flex-col gap-4 flex-1">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="text-lg font-bold text-text-main dark:text-white leading-tight">Dana Darurat</h4>
+<p class="text-xs text-text-secondary mt-1">Deadline: Tidak ada</p>
+</div>
+<div class="bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400 px-2 py-1 rounded text-xs font-bold whitespace-nowrap">
+                                            Ongoing
+                                        </div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex justify-between text-sm">
+<span class="text-text-secondary">Terkumpul</span>
+<span class="font-bold text-text-main dark:text-white">8%</span>
+</div>
+<div class="w-full bg-[#e7f3eb] dark:bg-gray-700 rounded-full h-2.5 overflow-hidden">
+<div class="bg-yellow-400 h-full rounded-full transition-all duration-500" style="width: 8%"></div>
+</div>
+<div class="flex justify-between items-end mt-1">
+<span class="text-lg font-bold text-text-main dark:text-white">Rp 4jt</span>
+<span class="text-xs text-text-secondary mb-1">dari Rp 50.000.000</span>
+</div>
+</div>
+<div class="mt-auto pt-4 flex items-center gap-2 border-t border-[#e7f3eb] dark:border-gray-800">
+<button class="flex-1 bg-primary hover:bg-[#0fd650] text-text-main font-bold py-2 rounded-lg text-sm transition-colors">Isi Tabungan</button>
+<button class="size-9 flex items-center justify-center rounded-lg bg-[#e7f3eb] dark:bg-gray-800 text-text-main dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 4: Vehicle (Almost Done) -->
+<div class="group flex flex-col rounded-xl bg-surface-light dark:bg-surface-dark shadow-[0_2px_12px_rgba(0,0,0,0.06)] dark:shadow-none border border-transparent dark:border-gray-800 overflow-hidden hover:shadow-lg transition-all duration-300">
+<div class="h-32 w-full bg-cover bg-center relative" data-alt="Steering wheel of a car" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC2q5H1ptpESw6Ca_lgg4qWU1taheg2cfY1afOE4N3d5GUss5xLQ0g5AzIWvVgvFhuXMPBr8lOEsu6nupioa9tt5AP86ZmO7kf9qaHxHTx9gKkHFoG4rHZU2FdhfXujkXqt60_O2aT4qvzc6v4MhbWAGLHaVbOveFWC0ZcOzdii-D6_PZhBwCy0iO3-UX_R9oF2KhrZHqOAq_AYfUziJzXWyx_5qQSjsBcpzIVRP7jTaiz2msQgc9corsmMRvPju8bvyRnL_mlRSNE");'>
+<div class="absolute top-3 left-3 bg-surface-light/90 dark:bg-black/60 backdrop-blur-sm px-2.5 py-1 rounded-md text-xs font-bold text-text-main dark:text-white flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">directions_car</span> Kendaraan
+                                    </div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+</div>
+<div class="p-5 flex flex-col gap-4 flex-1">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="text-lg font-bold text-text-main dark:text-white leading-tight">Service Mobil Besar</h4>
+<p class="text-xs text-text-secondary mt-1">Deadline: 1 Sep 2024</p>
+</div>
+<div class="bg-primary/10 text-primary-dark px-2 py-1 rounded text-xs font-bold whitespace-nowrap">
+                                            45 hari lagi
+                                        </div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex justify-between text-sm">
+<span class="text-text-secondary">Terkumpul</span>
+<span class="font-bold text-text-main dark:text-white">90%</span>
+</div>
+<div class="w-full bg-[#e7f3eb] dark:bg-gray-700 rounded-full h-2.5 overflow-hidden">
+<div class="bg-primary h-full rounded-full transition-all duration-500" style="width: 90%"></div>
+</div>
+<div class="flex justify-between items-end mt-1">
+<span class="text-lg font-bold text-text-main dark:text-white">Rp 4.5jt</span>
+<span class="text-xs text-text-secondary mb-1">dari Rp 5.000.000</span>
+</div>
+</div>
+<div class="mt-auto pt-4 flex items-center gap-2 border-t border-[#e7f3eb] dark:border-gray-800">
+<button class="flex-1 bg-primary hover:bg-[#0fd650] text-text-main font-bold py-2 rounded-lg text-sm transition-colors">Isi Tabungan</button>
+<button class="size-9 flex items-center justify-center rounded-lg bg-[#e7f3eb] dark:bg-gray-800 text-text-main dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 5: Add New Placeholder -->
+<button class="group flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#e7f3eb] dark:border-gray-700 bg-transparent hover:bg-surface-light dark:hover:bg-surface-dark/50 hover:border-primary transition-all duration-300 min-h-[350px]">
+<div class="bg-[#e7f3eb] dark:bg-gray-800 p-4 rounded-full group-hover:scale-110 transition-transform duration-300 mb-4">
+<span class="material-symbols-outlined text-3xl text-primary">add</span>
+</div>
+<h4 class="text-lg font-bold text-text-main dark:text-white">Tambah Target Baru</h4>
+<p class="text-sm text-text-secondary mt-2 text-center max-w-[200px]">Mulai wujudkan impianmu hari ini dengan membuat target baru.</p>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

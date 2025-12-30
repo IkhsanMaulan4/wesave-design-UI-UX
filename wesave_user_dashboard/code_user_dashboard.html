@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WeSave User Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1a3322",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-nav-item .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display antialiased overflow-hidden">
+<div class="flex h-screen w-full">
+<!-- Side Navigation -->
+<aside class="w-64 flex-shrink-0 border-r border-slate-200 dark:border-slate-800 bg-surface-light dark:bg-surface-dark flex flex-col justify-between p-4 overflow-y-auto hidden md:flex">
+<div>
+<!-- Brand -->
+<div class="flex items-center gap-3 px-2 mb-8 mt-2">
+<div class="flex items-center justify-center size-10 rounded-xl bg-primary/20 text-primary">
+<span class="material-symbols-outlined !text-3xl text-primary">savings</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">WeSave</h1>
+<p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Financial AI</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="space-y-1">
+<a class="active-nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/15 text-slate-900 dark:text-white group transition-colors" href="#">
+<span class="material-symbols-outlined text-slate-700 dark:text-primary">home</span>
+<span class="text-sm font-semibold">Home</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 group transition-colors" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="text-sm font-medium">Dompet</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 group transition-colors" href="#">
+<span class="material-symbols-outlined">sell</span>
+<span class="text-sm font-medium">Kategori</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 group transition-colors" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="text-sm font-medium">Transaksi</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 group transition-colors" href="#">
+<span class="material-symbols-outlined">track_changes</span>
+<span class="text-sm font-medium">Target</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 group transition-colors" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="text-sm font-medium">Laporan</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 group transition-colors relative" href="#">
+<span class="material-symbols-outlined text-primary">auto_awesome</span>
+<span class="text-sm font-medium">AI Saran</span>
+<span class="absolute right-2 top-2.5 flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Actions -->
+<div class="space-y-1 mt-auto pt-4 border-t border-slate-200 dark:border-slate-800">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 group transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 group transition-colors" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-sm font-medium">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col h-full overflow-hidden bg-background-light dark:bg-background-dark">
+<!-- Top Navbar -->
+<header class="flex items-center justify-between px-6 py-4 bg-background-light dark:bg-background-dark/95 backdrop-blur z-10">
+<div class="flex items-center gap-4 lg:hidden">
+<button class="p-2 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="font-bold text-lg">WeSave</span>
+</div>
+<div class="hidden lg:flex items-center max-w-md w-full">
+<label class="relative w-full">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-slate-400">search</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-2.5 border-none rounded-xl bg-white dark:bg-surface-dark text-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/50 shadow-sm" placeholder="Search transactions, categories..." type="text"/>
+</label>
+</div>
+<div class="flex items-center gap-4">
+<button class="relative p-2 rounded-xl bg-white dark:bg-surface-dark text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 shadow-sm transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 h-2 w-2 rounded-full bg-red-500 ring-2 ring-white dark:ring-surface-dark"></span>
+</button>
+<div class="flex items-center gap-3 pl-2">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-bold text-slate-900 dark:text-white leading-none">Alex Morgan</p>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Free Plan</p>
+</div>
+<div class="h-10 w-10 rounded-full bg-cover bg-center ring-2 ring-white dark:ring-slate-700 shadow-sm" data-alt="Portrait of a young woman smiling" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAjsqgEO43eHzTLBLNFpl1Xhb2joBq9RdsC4uFxfGI3dT3yIK757XaNJQm6JbDLD_9vYbSotwRnP3YwaUbsPE7C5hAR3Zs53PVsapcZdiPkHDDwYm1fgzRld8e8nbpFdqCuhdQLd486sBMBwnUZh9a4Uets9f0fFssG_2fC-SC8rsESDyO87tQV3-ULexwkZbqLOBL-CNXOtnoo2SpwDxjc81J3IjU7eq7YAeTPFMvw1N1HNf8L0gFeYjVAM1fS8z4Krl__QkEbH6U');">
+</div>
+</div>
+</div>
+</header>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto p-6 md:p-8">
+<div class="max-w-7xl mx-auto space-y-8">
+<!-- Page Heading -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h2 class="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Welcome back, Alex! 👋</h2>
+<p class="text-slate-500 dark:text-slate-400 mt-1">Here's what's happening with your money today.</p>
+</div>
+<button class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary hover:bg-primary/90 text-slate-900 font-bold rounded-xl transition-all shadow-lg shadow-primary/20 active:scale-95">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>Add Transaction</span>
+</button>
+</div>
+<!-- Stats Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Total Balance -->
+<div class="p-6 rounded-2xl bg-surface-light dark:bg-surface-dark shadow-sm border border-slate-100 dark:border-slate-800/50 flex flex-col justify-between h-40 group hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start">
+<div class="p-2.5 bg-primary/10 rounded-lg text-primary">
+<span class="material-symbols-outlined">account_balance</span>
+</div>
+<span class="flex items-center text-sm font-medium text-green-600 bg-green-50 dark:bg-green-900/20 px-2 py-1 rounded-md">
+<span class="material-symbols-outlined text-[16px] mr-1">trending_up</span>
+                                    +12%
+                                </span>
+</div>
+<div>
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">Total Saldo</p>
+<h3 class="text-2xl font-bold text-slate-900 dark:text-white mt-1">Rp 15.000.000</h3>
+</div>
+</div>
+<!-- Income -->
+<div class="p-6 rounded-2xl bg-surface-light dark:bg-surface-dark shadow-sm border border-slate-100 dark:border-slate-800/50 flex flex-col justify-between h-40 group hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start">
+<div class="p-2.5 bg-blue-50 dark:bg-blue-900/20 rounded-lg text-blue-600 dark:text-blue-400">
+<span class="material-symbols-outlined">arrow_downward</span>
+</div>
+<span class="flex items-center text-sm font-medium text-green-600 bg-green-50 dark:bg-green-900/20 px-2 py-1 rounded-md">
+<span class="material-symbols-outlined text-[16px] mr-1">trending_up</span>
+                                    +5%
+                                </span>
+</div>
+<div>
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">Pemasukan Bulan Ini</p>
+<h3 class="text-2xl font-bold text-slate-900 dark:text-white mt-1">Rp 8.000.000</h3>
+</div>
+</div>
+<!-- Expense -->
+<div class="p-6 rounded-2xl bg-surface-light dark:bg-surface-dark shadow-sm border border-slate-100 dark:border-slate-800/50 flex flex-col justify-between h-40 group hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start">
+<div class="p-2.5 bg-orange-50 dark:bg-orange-900/20 rounded-lg text-orange-600 dark:text-orange-400">
+<span class="material-symbols-outlined">arrow_upward</span>
+</div>
+<span class="flex items-center text-sm font-medium text-red-500 bg-red-50 dark:bg-red-900/20 px-2 py-1 rounded-md">
+<span class="material-symbols-outlined text-[16px] mr-1">trending_down</span>
+                                    -2%
+                                </span>
+</div>
+<div>
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">Pengeluaran Bulan Ini</p>
+<h3 class="text-2xl font-bold text-slate-900 dark:text-white mt-1">Rp 3.500.000</h3>
+</div>
+</div>
+</div>
+<!-- Charts & Goals Section -->
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+<!-- Expense Chart -->
+<div class="xl:col-span-2 p-6 rounded-2xl bg-surface-light dark:bg-surface-dark shadow-sm border border-slate-100 dark:border-slate-800/50">
+<div class="flex items-center justify-between mb-6">
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Grafik Pengeluaran</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400">Monthly spending overview</p>
+</div>
+<div class="flex bg-slate-100 dark:bg-slate-800 rounded-lg p-1">
+<button class="px-3 py-1 text-xs font-semibold rounded bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm">Weekly</button>
+<button class="px-3 py-1 text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">Monthly</button>
+</div>
+</div>
+<!-- Chart Placeholder using Tailwind CSS Gradients -->
+<div class="relative h-64 w-full flex items-end justify-between gap-2 md:gap-4 mt-8">
+<!-- Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none z-0">
+<div class="w-full h-px bg-slate-100 dark:bg-slate-800 dashed"></div>
+<div class="w-full h-px bg-slate-100 dark:bg-slate-800 dashed"></div>
+<div class="w-full h-px bg-slate-100 dark:bg-slate-800 dashed"></div>
+<div class="w-full h-px bg-slate-100 dark:bg-slate-800 dashed"></div>
+<div class="w-full h-px bg-slate-100 dark:bg-slate-800"></div>
+</div>
+<!-- Bars -->
+<div class="relative z-10 w-full bg-primary/20 rounded-t-lg h-[40%] group hover:bg-primary/30 transition-all cursor-pointer">
+<div class="opacity-0 group-hover:opacity-100 absolute -top-10 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs py-1 px-2 rounded shadow-lg transition-opacity whitespace-nowrap">Rp 1.2M</div>
+</div>
+<div class="relative z-10 w-full bg-primary/20 rounded-t-lg h-[65%] group hover:bg-primary/30 transition-all cursor-pointer">
+<div class="opacity-0 group-hover:opacity-100 absolute -top-10 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs py-1 px-2 rounded shadow-lg transition-opacity whitespace-nowrap">Rp 2.8M</div>
+</div>
+<div class="relative z-10 w-full bg-primary rounded-t-lg h-[85%] group hover:bg-primary/90 transition-all cursor-pointer shadow-[0_0_20px_rgba(19,236,91,0.3)]">
+<div class="opacity-0 group-hover:opacity-100 absolute -top-10 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs py-1 px-2 rounded shadow-lg transition-opacity whitespace-nowrap">Rp 3.5M</div>
+</div>
+<div class="relative z-10 w-full bg-primary/20 rounded-t-lg h-[55%] group hover:bg-primary/30 transition-all cursor-pointer">
+<div class="opacity-0 group-hover:opacity-100 absolute -top-10 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs py-1 px-2 rounded shadow-lg transition-opacity whitespace-nowrap">Rp 2.1M</div>
+</div>
+<div class="relative z-10 w-full bg-primary/20 rounded-t-lg h-[30%] group hover:bg-primary/30 transition-all cursor-pointer">
+<div class="opacity-0 group-hover:opacity-100 absolute -top-10 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs py-1 px-2 rounded shadow-lg transition-opacity whitespace-nowrap">Rp 900K</div>
+</div>
+<div class="relative z-10 w-full bg-primary/20 rounded-t-lg h-[45%] group hover:bg-primary/30 transition-all cursor-pointer">
+<div class="opacity-0 group-hover:opacity-100 absolute -top-10 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs py-1 px-2 rounded shadow-lg transition-opacity whitespace-nowrap">Rp 1.5M</div>
+</div>
+<div class="relative z-10 w-full bg-primary/20 rounded-t-lg h-[60%] group hover:bg-primary/30 transition-all cursor-pointer">
+<div class="opacity-0 group-hover:opacity-100 absolute -top-10 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs py-1 px-2 rounded shadow-lg transition-opacity whitespace-nowrap">Rp 2.5M</div>
+</div>
+</div>
+<div class="flex justify-between mt-4 text-xs font-medium text-slate-400">
+<span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+</div>
+</div>
+<!-- Savings Goals -->
+<div class="xl:col-span-1 p-6 rounded-2xl bg-surface-light dark:bg-surface-dark shadow-sm border border-slate-100 dark:border-slate-800/50 flex flex-col">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Target Menabung</h3>
+<button class="text-primary hover:bg-primary/10 p-1 rounded-full transition-colors">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+<div class="flex flex-col gap-6 overflow-y-auto pr-2 custom-scrollbar">
+<!-- Goal 1 -->
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<div class="flex items-center gap-3">
+<div class="bg-blue-100 dark:bg-blue-900/30 p-2 rounded-lg text-blue-600 dark:text-blue-400">
+<span class="material-symbols-outlined text-[20px]">beach_access</span>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-white">Liburan Bali</p>
+<p class="text-xs text-slate-500">Target: Rp 15M</p>
+</div>
+</div>
+<span class="text-sm font-bold text-slate-900 dark:text-white">30%</span>
+</div>
+<div class="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2">
+<div class="bg-blue-500 h-2 rounded-full" style="width: 30%"></div>
+</div>
+</div>
+<!-- Goal 2 -->
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<div class="flex items-center gap-3">
+<div class="bg-purple-100 dark:bg-purple-900/30 p-2 rounded-lg text-purple-600 dark:text-purple-400">
+<span class="material-symbols-outlined text-[20px]">smartphone</span>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-white">iPhone 15</p>
+<p class="text-xs text-slate-500">Target: Rp 20M</p>
+</div>
+</div>
+<span class="text-sm font-bold text-slate-900 dark:text-white">75%</span>
+</div>
+<div class="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2">
+<div class="bg-purple-500 h-2 rounded-full" style="width: 75%"></div>
+</div>
+</div>
+<!-- Goal 3 -->
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<div class="flex items-center gap-3">
+<div class="bg-orange-100 dark:bg-orange-900/30 p-2 rounded-lg text-orange-600 dark:text-orange-400">
+<span class="material-symbols-outlined text-[20px]">directions_car</span>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-white">Mobil Baru</p>
+<p class="text-xs text-slate-500">Target: Rp 300M</p>
+</div>
+</div>
+<span class="text-sm font-bold text-slate-900 dark:text-white">12%</span>
+</div>
+<div class="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2">
+<div class="bg-orange-500 h-2 rounded-full" style="width: 12%"></div>
+</div>
+</div>
+<!-- AI Suggestion Card Small -->
+<div class="mt-2 p-4 bg-gradient-to-br from-primary/10 to-transparent border border-primary/20 rounded-xl">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-primary">psychology</span>
+<div>
+<p class="text-xs font-bold text-slate-900 dark:text-white mb-1">Saran AI</p>
+<p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                                                Kamu bisa menghemat <span class="text-slate-900 dark:text-white font-bold">Rp 500rb</span> bulan ini dengan mengurangi jajan kopi.
+                                            </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Transactions -->
+<div class="p-6 rounded-2xl bg-surface-light dark:bg-surface-dark shadow-sm border border-slate-100 dark:border-slate-800/50">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Transaksi Terbaru</h3>
+<a class="text-sm font-semibold text-primary hover:text-primary/80" href="#">Lihat Semua</a>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-slate-100 dark:border-slate-800">
+<th class="py-3 px-2 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Transaksi</th>
+<th class="py-3 px-2 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Kategori</th>
+<th class="py-3 px-2 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Tanggal</th>
+<th class="py-3 px-2 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-right">Jumlah</th>
+</tr>
+</thead>
+<tbody class="text-sm divide-y divide-slate-100 dark:divide-slate-800">
+<!-- Row 1 -->
+<tr class="group hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="py-4 px-2">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center text-red-600 dark:text-red-400 shrink-0">
+<span class="material-symbols-outlined text-[20px]">music_note</span>
+</div>
+<div>
+<p class="font-bold text-slate-900 dark:text-white">Spotify Subscription</p>
+<p class="text-xs text-slate-500">Premium Family</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-300">
+                                                Entertainment
+                                            </span>
+</td>
+<td class="py-4 px-2 text-slate-500 dark:text-slate-400">
+                                            Oct 24, 2023
+                                        </td>
+<td class="py-4 px-2 text-right font-bold text-slate-900 dark:text-white">
+                                            - Rp 89.000
+                                        </td>
+</tr>
+<!-- Row 2 -->
+<tr class="group hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="py-4 px-2">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center text-green-600 dark:text-green-400 shrink-0">
+<span class="material-symbols-outlined text-[20px]">work</span>
+</div>
+<div>
+<p class="font-bold text-slate-900 dark:text-white">Gaji Bulanan</p>
+<p class="text-xs text-slate-500">Tech Corp Inc.</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-300">
+                                                Income
+                                            </span>
+</td>
+<td class="py-4 px-2 text-slate-500 dark:text-slate-400">
+                                            Oct 23, 2023
+                                        </td>
+<td class="py-4 px-2 text-right font-bold text-primary">
+                                            + Rp 15.000.000
+                                        </td>
+</tr>
+<!-- Row 3 -->
+<tr class="group hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="py-4 px-2">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-orange-100 dark:bg-orange-900/30 flex items-center justify-center text-orange-600 dark:text-orange-400 shrink-0">
+<span class="material-symbols-outlined text-[20px]">shopping_cart</span>
+</div>
+<div>
+<p class="font-bold text-slate-900 dark:text-white">Superindo Groceries</p>
+<p class="text-xs text-slate-500">Weekly shopping</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-300">
+                                                Food &amp; Drink
+                                            </span>
+</td>
+<td class="py-4 px-2 text-slate-500 dark:text-slate-400">
+                                            Oct 22, 2023
+                                        </td>
+<td class="py-4 px-2 text-right font-bold text-slate-900 dark:text-white">
+                                            - Rp 450.000
+                                        </td>
+</tr>
+<!-- Row 4 -->
+<tr class="group hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="py-4 px-2">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 dark:text-blue-400 shrink-0">
+<span class="material-symbols-outlined text-[20px]">local_gas_station</span>
+</div>
+<div>
+<p class="font-bold text-slate-900 dark:text-white">Pertamina</p>
+<p class="text-xs text-slate-500">Refuel Car</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-300">
+                                                Transport
+                                            </span>
+</td>
+<td class="py-4 px-2 text-slate-500 dark:text-slate-400">
+                                            Oct 20, 2023
+                                        </td>
+<td class="py-4 px-2 text-right font-bold text-slate-900 dark:text-white">
+                                            - Rp 350.000
+                                        </td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

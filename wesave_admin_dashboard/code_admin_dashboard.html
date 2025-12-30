@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WeSave Admin Dashboard</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1a2c20",
+                        "text-main-light": "#0d1b12",
+                        "text-main-dark": "#e0e7e3",
+                        "text-secondary-light": "#4b5563",
+                        "text-secondary-dark": "#9ca3af",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-main-light dark:text-text-main-dark overflow-hidden">
+<div class="flex h-screen w-full overflow-hidden">
+<!-- SideNavBar -->
+<aside class="w-64 flex-shrink-0 border-r border-gray-200 dark:border-gray-800 bg-surface-light dark:bg-surface-dark hidden md:flex flex-col h-full justify-between p-4">
+<div class="flex flex-col gap-8">
+<!-- Branding -->
+<div class="flex gap-3 px-2 pt-2 items-center">
+<div class="bg-primary/20 flex items-center justify-center rounded-lg size-10">
+<span class="material-symbols-outlined text-green-700 dark:text-green-400">account_balance_wallet</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-lg font-bold leading-none tracking-tight">WeSave</h1>
+<p class="text-xs font-semibold text-primary tracking-wider mt-1">ADMIN PANEL</p>
+</div>
+</div>
+<!-- Navigation -->
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary/10 dark:bg-primary/20 text-green-800 dark:text-green-300 transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="text-sm font-semibold">Home</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-white/5 text-text-secondary-light dark:text-text-secondary-dark transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">group</span>
+<span class="text-sm font-medium">Users</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-white/5 text-text-secondary-light dark:text-text-secondary-dark transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">category</span>
+<span class="text-sm font-medium">Master Kategori</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-white/5 text-text-secondary-light dark:text-text-secondary-dark transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">bar_chart</span>
+<span class="text-sm font-medium">Stats</span>
+</a>
+</nav>
+</div>
+<!-- Footer / Logout -->
+<div class="flex flex-col gap-4">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-red-50 dark:hover:bg-red-900/10 text-text-secondary-light dark:text-text-secondary-dark hover:text-red-600 dark:hover:text-red-400 transition-colors" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-sm font-medium">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col h-full overflow-hidden relative">
+<!-- TopNavBar -->
+<header class="h-20 flex items-center justify-between px-6 lg:px-10 border-b border-gray-200 dark:border-gray-800 bg-surface-light dark:bg-surface-dark flex-shrink-0 z-10">
+<div class="flex items-center gap-4 lg:hidden">
+<button class="p-2 -ml-2 rounded-lg hover:bg-gray-100 dark:hover:bg-white/10">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="bg-primary/20 flex items-center justify-center rounded-lg size-8">
+<span class="material-symbols-outlined text-green-700 text-sm dark:text-green-400">account_balance_wallet</span>
+</div>
+</div>
+<div class="hidden lg:flex items-center gap-4">
+<h2 class="text-xl font-bold tracking-tight">Dashboard Overview</h2>
+</div>
+<div class="flex items-center gap-4 md:gap-6 flex-1 justify-end">
+<!-- Search -->
+<div class="hidden md:flex relative max-w-xs w-full">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-gray-400">search</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-2.5 border-none rounded-xl bg-gray-100 dark:bg-white/5 text-sm placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all" placeholder="Search data..." type="text"/>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-3">
+<button class="relative p-2 rounded-full hover:bg-gray-100 dark:hover:bg-white/5 transition-colors text-text-secondary-light dark:text-text-secondary-dark">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-surface-light dark:border-surface-dark"></span>
+</button>
+<div class="h-8 w-[1px] bg-gray-200 dark:bg-gray-700 mx-1"></div>
+<button class="flex items-center gap-3 hover:bg-gray-100 dark:hover:bg-white/5 p-1.5 pr-3 rounded-full transition-colors">
+<div class="size-9 rounded-full bg-cover bg-center border-2 border-primary/20" data-alt="Portrait of admin user Sarah" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB3NRiunUZHoRD-ToBxeANv9gH9qOMHYcBgENzj-qIF_7AES5NQ11gTnc2CHuIhInOqvyM0_7GkdZfjGJdf5sjXyjnJSq-NDQCF0L3vjT-FeL69m3dltZn1M443t79J0jy4PLhuqY9yFmffpBeLi2NvFNI2I_BsC8ZJIOTJXXxa46aTVuUKUaGcEaYo_vMNrXMQcBDosp2p7nfBEScZUUvwmqJHJplW57dktuNi-J7S7sN0P_BfCzphRHkpQ4cWQWNO-H3P5MvfF7Q");'>
+</div>
+<div class="hidden md:flex flex-col items-start">
+<span class="text-sm font-bold leading-none">Sarah Admin</span>
+<span class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Super Admin</span>
+</div>
+</button>
+</div>
+</div>
+</header>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto bg-background-light dark:bg-background-dark p-6 lg:p-10">
+<div class="max-w-[1200px] mx-auto flex flex-col gap-8">
+<!-- KPI Stats -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<div class="bg-surface-light dark:bg-surface-dark p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 flex flex-col gap-4 transition-transform hover:-translate-y-1 duration-300">
+<div class="flex justify-between items-start">
+<div class="p-3 rounded-xl bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400">
+<span class="material-symbols-outlined">group</span>
+</div>
+<span class="flex items-center gap-1 text-sm font-bold text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-900/20 px-2 py-1 rounded-lg">
+<span class="material-symbols-outlined text-sm">trending_up</span> 12%
+                                </span>
+</div>
+<div>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium mb-1">Total Users</p>
+<h3 class="text-3xl font-extrabold tracking-tight">24,593</h3>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-light dark:bg-surface-dark p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 flex flex-col gap-4 transition-transform hover:-translate-y-1 duration-300">
+<div class="flex justify-between items-start">
+<div class="p-3 rounded-xl bg-primary/10 text-green-700 dark:text-green-400">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+</div>
+<span class="flex items-center gap-1 text-sm font-bold text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-900/20 px-2 py-1 rounded-lg">
+<span class="material-symbols-outlined text-sm">trending_up</span> 5.4%
+                                </span>
+</div>
+<div>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium mb-1">Total Wallet</p>
+<h3 class="text-3xl font-extrabold tracking-tight">$1.2M</h3>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-light dark:bg-surface-dark p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 flex flex-col gap-4 transition-transform hover:-translate-y-1 duration-300">
+<div class="flex justify-between items-start">
+<div class="p-3 rounded-xl bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<span class="flex items-center gap-1 text-sm font-bold text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-900/20 px-2 py-1 rounded-lg">
+<span class="material-symbols-outlined text-sm">trending_up</span> 8.1%
+                                </span>
+</div>
+<div>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium mb-1">Total Transactions</p>
+<h3 class="text-3xl font-extrabold tracking-tight">84,392</h3>
+</div>
+</div>
+</section>
+<!-- Table Section -->
+<section class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h3 class="text-xl font-bold tracking-tight">User Terbaru</h3>
+<button class="text-sm font-bold text-primary hover:text-green-400 transition-colors flex items-center gap-1">
+                                View All <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-gray-50/50 dark:bg-white/5 border-b border-gray-100 dark:border-gray-700">
+<th class="p-5 text-xs font-semibold uppercase tracking-wider text-text-secondary-light dark:text-text-secondary-dark w-32">ID</th>
+<th class="p-5 text-xs font-semibold uppercase tracking-wider text-text-secondary-light dark:text-text-secondary-dark">Name</th>
+<th class="p-5 text-xs font-semibold uppercase tracking-wider text-text-secondary-light dark:text-text-secondary-dark">Email</th>
+<th class="p-5 text-xs font-semibold uppercase tracking-wider text-text-secondary-light dark:text-text-secondary-dark w-40">Status</th>
+<th class="p-5 text-xs font-semibold uppercase tracking-wider text-text-secondary-light dark:text-text-secondary-dark w-32 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-100 dark:divide-gray-800">
+<tr class="group hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">
+<td class="p-5 text-sm font-medium text-primary">#U-1023</td>
+<td class="p-5">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-cover bg-center" data-alt="Portrait of Sarah Jones" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBBljYJ8-5peFypTaRAWAIpaCNJJDd6b366BjXzVAuT8NKmZap_tX6-syfFWV6RS_WgtvJgPvYNih5IsiosqQPD0R261DHHMeKl8Hz7_Xw12dTJi5n-iiz5f1N1Y3QFqXtjw1misc3oTjGycnvKEEptDkVO7l3T2NvRaHxK5b1xJ9mYLzif098QNqxLe3MQQdCFyfxBK5g2_xFVM-K3YzBgiiXqxz0KJC2EIZdzdiU6il6sGWKSgahPWfo7EWCBAgrXBPpOBS9RwkI");'></div>
+<span class="text-sm font-semibold text-text-main-light dark:text-text-main-dark">Sarah Jones</span>
+</div>
+</td>
+<td class="p-5 text-sm text-text-secondary-light dark:text-text-secondary-dark">sarah@example.com</td>
+<td class="p-5">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500 mr-1.5"></span>
+                                                    Active
+                                                </span>
+</td>
+<td class="p-5 text-right">
+<button class="p-2 rounded-lg text-text-secondary-light hover:text-primary hover:bg-primary/10 dark:text-text-secondary-dark dark:hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">edit_square</span>
+</button>
+</td>
+</tr>
+<tr class="group hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">
+<td class="p-5 text-sm font-medium text-primary">#U-1022</td>
+<td class="p-5">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-cover bg-center" data-alt="Portrait of Michael Chen" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDPPKrHJVkd1WHkLbS9AG3Ekt98J2QgJg1LYNbSP1UnvUDOpBV-mqp4jCdxkd8KpCBK-IgXv5oBmopjjW2gVV6XsrHMePchGuG4aAeMB2Ft0xzsGjAObEEtZx-2782AavSNypXEdUij6C3hNzfF7M7ef72nFCIkcVFxPOoK-5LgYvBm5JHG5gVoDftVVgF_ndOMaHbs-TJU-QT0Iv1QufqfYhyqM7ngI4X1NbSSkKId-j2QzpQpSDfnxrXvPUqnyIK5dHMeIYhlBxg");'></div>
+<span class="text-sm font-semibold text-text-main-light dark:text-text-main-dark">Michael Chen</span>
+</div>
+</td>
+<td class="p-5 text-sm text-text-secondary-light dark:text-text-secondary-dark">michael@test.com</td>
+<td class="p-5">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-gray-100 dark:bg-gray-700/50 text-gray-600 dark:text-gray-400">
+<span class="w-1.5 h-1.5 rounded-full bg-gray-400 mr-1.5"></span>
+                                                    Inactive
+                                                </span>
+</td>
+<td class="p-5 text-right">
+<button class="p-2 rounded-lg text-text-secondary-light hover:text-primary hover:bg-primary/10 dark:text-text-secondary-dark dark:hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">edit_square</span>
+</button>
+</td>
+</tr>
+<tr class="group hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">
+<td class="p-5 text-sm font-medium text-primary">#U-1021</td>
+<td class="p-5">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-cover bg-center" data-alt="Portrait of Jessica Day" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBlBJ0xFDy4WYiiUeKmgNwpJTAlOqFo6DuCSvwYhOX8lWBML8zXH2tp_JgdvNMpmwU0uJnZvzfjlemrVh7S_fL1593OxYtdgFLgFr8fmdFzn_o8CpAb0O2E7gAit-Y_oLVOu_C1k7OhCaMJbVBxq0yoVFtm_1ITIragAQIPI-65CC6IAa54OrXXntzxrVpgij1gGB0NyuWbI1WVagpIggMWRqGDWR6Q_rb-yfHuxpn4WZJyQEN4vZf_-8h_OnrJv4t8vTXjspnHcIE");'></div>
+<span class="text-sm font-semibold text-text-main-light dark:text-text-main-dark">Jessica Day</span>
+</div>
+</td>
+<td class="p-5 text-sm text-text-secondary-light dark:text-text-secondary-dark">jess@email.com</td>
+<td class="p-5">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500 mr-1.5"></span>
+                                                    Active
+                                                </span>
+</td>
+<td class="p-5 text-right">
+<button class="p-2 rounded-lg text-text-secondary-light hover:text-primary hover:bg-primary/10 dark:text-text-secondary-dark dark:hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">edit_square</span>
+</button>
+</td>
+</tr>
+<tr class="group hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">
+<td class="p-5 text-sm font-medium text-primary">#U-1020</td>
+<td class="p-5">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-cover bg-center" data-alt="Portrait of David Miller" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAwgzcssxxH4xiLXVL-gzV0hkeC1O9FOoW6jc22jAtRVUI3gveLpW0EYUag3vZD4eC5Ag4ZT6UlTwnZ4ZNnDW7xEJNJlJ97yINAVRs_v8OAIIfrhnROtGSIYylOish_c4Uk-A1sXCan5B-34SNA5ZuAHdifEDYGix2wMsL1EzYTVVyHQ-IGCoQ9d4QDcOKQWdEidf8C8DKa58r77pGT0H0W1S3WqtHHiVBYpxBxUbC2yWSPsow3YqlG5sHgp1mPAJYKYNmCNmYwxU4");'></div>
+<span class="text-sm font-semibold text-text-main-light dark:text-text-main-dark">David Miller</span>
+</div>
+</td>
+<td class="p-5 text-sm text-text-secondary-light dark:text-text-secondary-dark">dave@site.com</td>
+<td class="p-5">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500 mr-1.5"></span>
+                                                    Active
+                                                </span>
+</td>
+<td class="p-5 text-right">
+<button class="p-2 rounded-lg text-text-secondary-light hover:text-primary hover:bg-primary/10 dark:text-text-secondary-dark dark:hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">edit_square</span>
+</button>
+</td>
+</tr>
+<tr class="group hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">
+<td class="p-5 text-sm font-medium text-primary">#U-1019</td>
+<td class="p-5">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-cover bg-center" data-alt="Portrait of Emily Wang" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDw47XTrCHQdnAiVNGL9cf68YKrJWFEhCkmCkeEVqCVqgKgEvHPvgLnOjQYsifQPn6VgtWrdBM0RCCcnAypV3QVT-P8nKkuUwEWPXsugzthRNlhCmEaXtx2iiYAQMb_jvSyr_kl6wTDfa0Mt9w_lt1I_DgN_6_KuGv9_kATFqLO17dtHdoCM1X9-Ly6CpOJKUz9W0DBkaKKpJ7g2ddG8CqjGFAEn-VIckcq2vHBrDwv5dyQfgiVToYTR7TMiiGVr3IAgXCdp1JQeKM");'></div>
+<span class="text-sm font-semibold text-text-main-light dark:text-text-main-dark">Emily Wang</span>
+</div>
+</td>
+<td class="p-5 text-sm text-text-secondary-light dark:text-text-secondary-dark">emily@web.com</td>
+<td class="p-5">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400">
+<span class="w-1.5 h-1.5 rounded-full bg-yellow-500 mr-1.5"></span>
+                                                    Pending
+                                                </span>
+</td>
+<td class="p-5 text-right">
+<button class="p-2 rounded-lg text-text-secondary-light hover:text-primary hover:bg-primary/10 dark:text-text-secondary-dark dark:hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">edit_square</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+</body></html>
